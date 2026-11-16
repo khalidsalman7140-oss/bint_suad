@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bint_suad
+      POSTGRES_USER: bint
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bint -d bint_suad"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    # Local development only; never expose PostgreSQL publicly.
+    ports: ["127.0.0.1:5432:5432"]
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://bint:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/bint_suad
+    ports: ["127.0.0.1:10000:10000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:

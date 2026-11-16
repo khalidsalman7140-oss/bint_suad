@@ -1,0 +1,12 @@
+{
+  "browser": "Chromium via Playwright",
+  "mode": "local test fixtures only",
+  "http_server_started": true,
+  "dashboard_auth_ok": true,
+  "javascript_errors": [],
+  "ai_toggle_persisted_in_postgresql": true,
+  "interaction_persisted": true,
+  "clear_context_verified_in_postgresql": true,
+  "real_telegram_bot_running": false,
+  "public_url": null
+}

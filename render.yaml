@@ -1,0 +1,44 @@
+# ينشئ موارد مدفوعة. راجعي السعر الظاهر في Render قبل الموافقة.
+services:
+  - type: web
+    name: bint-suad
+    runtime: python
+    plan: starter
+    numInstances: 1
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.web:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log --timeout-graceful-shutdown 130
+    healthCheckPath: /healthz
+    maxShutdownDelaySeconds: 150
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
+      - key: OWNER_TELEGRAM_ID
+        sync: false
+      - key: OWNER_NAME
+        value: البتول
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bint-suad-db
+          property: connectionString
+      - key: MEMORY_MESSAGES
+        value: "16"
+      - key: MEMORY_TTL_HOURS
+        value: "24"
+      - key: MAX_AI_PER_HOUR
+        value: "100"
+databases:
+  - name: bint-suad-db
+    databaseName: bint_suad
+    user: bint_suad
+    plan: 0.1c-256mb
+    ipAllowList: []

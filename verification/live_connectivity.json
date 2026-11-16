@@ -1,0 +1,21 @@
+{
+  "telegram": {
+    "tested": true,
+    "http_status": 200,
+    "ok": true,
+    "id": 9174478453,
+    "username": "bint_suad_bot",
+    "name": "𓆩 𝑩𝒊𝒏𝒕_𝑺𝒖𝒂𝒅 𓆪",
+    "existing_webhook_configured": false
+  },
+  "openrouter": {
+    "tested": true,
+    "ok": true,
+    "model": "openai/gpt-4.1-mini",
+    "valid_agent_json": true,
+    "answer": "جاهزة"
+  },
+  "live_messages_sent": false,
+  "webhook_changed": false,
+  "render_deployed": false
+}

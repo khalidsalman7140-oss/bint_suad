@@ -1,0 +1,37 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "scope": "live OpenRouter requests only; no Telegram chats",
+  "results": [
+    {
+      "test": "arabic_question",
+      "live_provider": true,
+      "answer": "12",
+      "passed": true
+    },
+    {
+      "test": "english_question",
+      "live_provider": true,
+      "answer": "7 plus 5 equals 12.",
+      "passed": true
+    },
+    {
+      "test": "yemeni_colloquial",
+      "live_provider": true,
+      "answer": "٧ زائد ٥ يساوي ١٢.",
+      "passed": true
+    },
+    {
+      "test": "context_first_turn",
+      "live_provider": true,
+      "answer": "حفظت اسم الكوكب نوران، جاهزة للسؤال القادم.",
+      "passed": true
+    },
+    {
+      "test": "context_second_turn",
+      "live_provider": true,
+      "answer": "اسم الكوكب في اللغز هو نوران.",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
